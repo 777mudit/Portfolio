@@ -1,0 +1,268 @@
+:root {
+  --primary-color: #ff8ba0;
+  --primary-dark: #e66a82;
+  --secondary-color: #89c2ff;
+  --text-dark: #1a1f2c;
+  --text-gray: #555b6e;
+  --bg-gradient: linear-gradient(135deg, #f6f8fd 0%, #f1f4f9 100%);
+}
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  /* A cleaner, more professional base background than a stock photo */
+  background: var(--bg-gradient);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+/* Subtle ambient background glow */
+.hero-overlay-gradient {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  background: radial-gradient(circle at 10% 20%, rgba(255, 139, 160, 0.1) 0%, transparent 40%),
+              radial-gradient(circle at 90% 80%, rgba(137, 194, 255, 0.15) 0%, transparent 40%);
+  z-index: 1;
+}
+
+.hero-container {
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  z-index: 2;
+}
+
+.hero-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4rem;
+}
+
+/* --- Typography & Text Section --- */
+.hero-text {
+  flex: 1;
+  max-width: 600px;
+}
+
+.hero-text h1 {
+  /* Fluid typography: scales between 2.5rem and 4rem depending on screen width */
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 800;
+  color: var(--text-dark);
+  line-height: 1.1;
+  margin-bottom: 1rem;
+  letter-spacing: -0.02em;
+}
+
+.name-highlight {
+  /* Gradient text effect */
+  background: linear-gradient(120deg, var(--primary-color), var(--primary-dark));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+
+.wave-emoji {
+  display: inline-block;
+  animation: wave 2.5s infinite;
+  transform-origin: 70% 70%;
+}
+
+.hero-text h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  color: var(--text-gray);
+  font-weight: 500;
+  margin-bottom: 1.5rem;
+}
+
+.hero-text p {
+  font-size: 1.125rem;
+  line-height: 1.7;
+  color: var(--text-gray);
+  margin-bottom: 2.5rem;
+  max-width: 90%;
+}
+
+.text-accent {
+  font-weight: 700;
+  color: var(--text-dark);
+  position: relative;
+  z-index: 1;
+}
+
+/* Subtle underline highlight for key terms */
+.text-accent::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  left: 0;
+  width: 100%;
+  height: 8px;
+  background-color: rgba(137, 194, 255, 0.3);
+  z-index: -1;
+  transform: rotate(-2deg);
+}
+
+/* --- Buttons --- */
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.btn {
+  padding: 1rem 2rem;
+  border-radius: 50px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1rem;
+}
+
+.btn.primary {
+  background: var(--text-dark);
+  color: white;
+  border: 2px solid var(--text-dark);
+  box-shadow: 0 10px 20px -10px rgba(26, 31, 44, 0.5);
+}
+
+.btn.primary:hover {
+  transform: translateY(-3px);
+  background: transparent;
+  color: var(--text-dark);
+  box-shadow: 0 5px 15px -5px rgba(26, 31, 44, 0.3);
+}
+
+/* Animated arrow in primary button */
+.btn-arrow {
+  transition: transform 0.3s ease;
+}
+.btn.primary:hover .btn-arrow {
+  transform: translateX(4px);
+}
+
+.btn.secondary {
+  background: transparent;
+  color: var(--text-dark);
+  border: 2px solid rgba(26, 31, 44, 0.1);
+}
+
+.btn.secondary:hover {
+  border-color: var(--text-dark);
+  background: rgba(26, 31, 44, 0.03);
+}
+
+/* --- Hero Visual (Photo area) --- */
+.hero-visual {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  position: relative;
+}
+
+.photo-wrapper {
+  position: relative;
+  width: 350px;
+  height: 350px;
+  z-index: 2;
+}
+
+/* The glow behind the photo */
+.photo-glow {
+  position: absolute;
+  inset: -20px;
+  background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+  border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+  filter: blur(40px);
+  opacity: 0.4;
+  animation: morph 8s ease-in-out infinite;
+  z-index: -1;
+}
+
+.profile-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+  border: 4px solid white;
+  animation: morph 8s ease-in-out infinite alternate; /* Photo morphs slightly differently than the glow */
+  transition: all 0.5s ease;
+}
+
+.photo-wrapper:hover .profile-photo {
+  transform: scale(1.02) rotate(-2deg);
+}
+
+/* --- Animations --- */
+
+/* Staggered entrance animations */
+.stagger-1, .stagger-2, .stagger-3, .stagger-4 {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeInUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.stagger-1 { animation-delay: 0.2s; }
+.stagger-2 { animation-delay: 0.4s; }
+.stagger-3 { animation-delay: 0.6s; }
+.stagger-4 { animation-delay: 0.8s; }
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes wave {
+  0% { transform: rotate(0deg); }
+  10% { transform: rotate(14deg); }
+  20% { transform: rotate(-8deg); }
+  30% { transform: rotate(14deg); }
+  40% { transform: rotate(-4deg); }
+  50% { transform: rotate(10deg); }
+  60% { transform: rotate(0deg); }
+  100% { transform: rotate(0deg); }
+}
+
+/* Morphing blob animation for the photo */
+@keyframes morph {
+  0% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+  50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+  100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 968px) {
+  .hero-content {
+    flex-direction: column-reverse;
+    text-align: center;
+    gap: 3rem;
+    padding-top: 4rem;
+  }
+
+  .hero-text p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-buttons {
+    justify-content: center;
+  }
+
+  .photo-wrapper {
+    width: 280px;
+    height: 280px;
+  }
+}

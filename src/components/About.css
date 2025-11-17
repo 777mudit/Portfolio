@@ -1,0 +1,114 @@
+/* 🌤️ ABOUT PAGE STYLING */
+.about-page {
+  min-height: 100vh;
+  padding: 6rem 2rem 4rem;
+  background: linear-gradient(135deg, #f7fbff, #dbeeff);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #2f2f2f;
+}
+
+.about-title {
+  font-size: 2.5rem;
+  color: #5fa8d3;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+/* 🌈 Tabs Bar (Glassmorphism) */
+.about-tabs {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(10px);
+  border-radius: 50px;
+  padding: 0.6rem 0.8rem;
+  width: 90%;
+  max-width: 700px;
+  position: relative;
+  margin-bottom: 3rem;
+  box-shadow: 0 8px 20px rgba(137, 194, 255, 0.2);
+  overflow: hidden;
+}
+
+.tab-button {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: #333;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 0.8rem 0;
+  border-radius: 50px;
+  position: relative;
+  cursor: pointer;
+  z-index: 2;
+  transition: color 0.3s ease;
+}
+
+.tab-button:hover {
+  color: #5fa8d3;
+}
+
+.tab-button.active {
+  color: #fff;
+  font-weight: 700;
+}
+
+/* Active Tab Indicator (animated bubble) */
+.tab-indicator {
+  position: absolute;
+  bottom: 0;
+  width: 20%;
+  height: 100%;
+  background: linear-gradient(135deg, #89c2ff, #5fa8d3);
+  border-radius: 50px;
+  transition: left 0.4s ease;
+  z-index: 1;
+}
+
+/* 🧠 Content Container */
+.about-content {
+  width: 90%;
+  max-width: 1000px;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 6px 20px rgba(95, 168, 211, 0.2);
+  animation: fadeSlideIn 0.6s ease forwards;
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Fade animation for transitions */
+.fade-slide {
+  animation: fadeSlideIn 0.6s ease;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .about-tabs {
+    flex-wrap: wrap;
+    border-radius: 25px;
+  }
+
+  .tab-button {
+    flex: 1 1 50%;
+    font-size: 0.9rem;
+  }
+
+  .tab-indicator {
+    display: none; /* hide bubble for smaller screens */
+  }
+}

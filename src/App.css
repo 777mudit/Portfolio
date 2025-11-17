@@ -1,0 +1,75 @@
+/* 🌈 Base Layout + Reusable Animation Classes */
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Sections */
+section {
+  padding: 5rem 2rem;
+  position: relative;
+}
+
+/* Container (centers content) */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  width: 90%;
+}
+
+/* Headings */
+h1, h2, h3 {
+  font-family: 'Poppins', sans-serif;
+  color: #1a1a1a;
+}
+
+p {
+  color: #444;
+}
+
+/* Utility: fade in + slide up animation */
+.fade-in-up {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeInUp 1.2s ease forwards;
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Floating animation for shapes/images */
+.float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+/* Glow effect for highlights */
+.glow {
+  text-shadow: 0 0 10px rgba(137, 194, 255, 0.4);
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+  section {
+    padding: 3rem 1.5rem;
+  }
+
+  h1 {
+    font-size: 1.8rem;
+  }
+
+  h2 {
+    font-size: 1.4rem;
+  }
+}

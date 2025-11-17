@@ -1,0 +1,64 @@
+/* 🌤️ Global Reset + Sky Blue Aesthetic */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Nunito Sans', 'Poppins', sans-serif;
+  background: linear-gradient(180deg, #f7fbff 0%, #dbeeff 100%);
+  color: #2f2f2f;
+  line-height: 1.7;
+  overflow-x: hidden;
+  min-height: 100vh;
+  transition: background 0.3s ease;
+}
+
+/* Smooth scrolling and rounded scrollbars */
+html {
+  scroll-behavior: smooth;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #bcdfff;
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #89c2ff;
+}
+
+/* Links */
+a {
+  color: #5fa8d3;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: #2a7cc7;
+}
+
+/* Selection highlight */
+::selection {
+  background: #89c2ff;
+  color: white;
+}
+
+/* Subtle fade-in for page load */
+body {
+  animation: fadeInBody 1.2s ease forwards;
+  opacity: 0;
+}
+
+@keyframes fadeInBody {
+  to {
+    opacity: 1;
+  }
+}
